@@ -41,5 +41,6 @@ public with sharing class QueueableChainingRecipes implements Queueable {
         // Note: You can only enqueue ONE job from a queueable
         QueueableRecipes recipe = new QueueableRecipes();
         System.enqueueJob(recipe);
+        System.enqueueJob(new QueueableWithCalloutRecipes());
     }
 }

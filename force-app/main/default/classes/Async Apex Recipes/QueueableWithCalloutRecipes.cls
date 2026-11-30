@@ -34,11 +34,6 @@ public with sharing class QueueableWithCalloutRecipes implements Queueable, Data
      * ```
      */
     public static void execute(QueueableContext qc) {
-        HttpResponse response = RestClient.makeApiCall(
-            'GoogleBooksAPI',
-            RestClient.HttpVerb.GET,
-            'volumes?q=salesforce'
-        );
         List<Account> accounts = [
             SELECT Id
             FROM Account
@@ -46,7 +41,7 @@ public with sharing class QueueableWithCalloutRecipes implements Queueable, Data
             LIMIT 1000
         ];
         for (Account acct : accounts) {
-            acct.Description = String.valueOf(response.getStatusCode());
+            acct.Description = 'Sync started';
         }
         if (Test.isRunningTest() && throwError) {
             accounts = (List<Account>) TestFactory.invalidateSObjectList(
@@ -66,5 +61,12 @@ public with sharing class QueueableWithCalloutRecipes implements Queueable, Data
                 QueueableWithCalloutRecipes.circuitBreakerThrown = true;
             }
         }
+
+        HttpResponse response = RestClient.makeApiCall(
+            'GoogleBooksAPI',
+            RestClient.HttpVerb.GET,
+            'volumes?q=salesforce'
+        );
+        System.debug(LoggingLevel.INFO, response.getStatusCode());
     }
 }
