@@ -44,7 +44,6 @@ export default class FormattedDocsViewer extends LightningElement {
     }
 
     async loadDocumentation() {
-        this.clearMarkdown();
         // Don't load docs if libraries are not loaded or no recipe is selected
         if (!this.markdownItInitialized || !this._recipeName) {
             return;

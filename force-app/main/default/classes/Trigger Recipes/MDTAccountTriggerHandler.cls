@@ -11,4 +11,14 @@ public with sharing class MDTAccountTriggerHandler extends TriggerHandler {
             Acct.BillingState = 'IN';
         }
     }
+
+    override public void afterUpdate() {
+        List<Account> toUpdate = new List<Account>();
+        for (Account acct : (List<Account>) Trigger.new) {
+            toUpdate.add(
+                new Account(Id = acct.Id, Description = acct.BillingState)
+            );
+        }
+        update toUpdate;
+    }
 }

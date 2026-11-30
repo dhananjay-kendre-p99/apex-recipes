@@ -128,10 +128,6 @@ global inherited sharing class CustomRestEndpointRecipes {
             request.requestURI.lastIndexOf('/') + 1
         );
         RestResponse response = RestContext.response;
-        if (!CanTheUser.destroy(new Contact())) {
-            response.statusCode = 500;
-            return 'User does not have permission to delete contacts';
-        }
         try {
             if (
                 Test.isRunningTest() &&
@@ -145,11 +141,11 @@ global inherited sharing class CustomRestEndpointRecipes {
                 SELECT Id
                 FROM Contact
                 WHERE Id = :recordId
-                WITH USER_MODE
+                WITH SYSTEM_MODE
                 LIMIT 1
             ];
             Contact contact = (contacts.size() == 1) ? contacts.get(0) : null;
-            delete contact;
+            delete as system contact;
             response.statusCode = 200;
             return 'Successful Delete';
         } catch (QueryException qe) {
