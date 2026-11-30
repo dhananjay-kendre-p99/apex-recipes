@@ -20,8 +20,8 @@ public with sharing class MultipleInputRecipes {
         DataWeave.Result dwResult = script.execute(
             new Map<String, Object>{
                 'products' => products,
-                'attributes' => attributes,
-                'exchangeRates' => exchangeRates
+                'attributes' => exchangeRates,
+                'exchangeRates' => attributes
             }
         );
         return dwResult.getValueAsString();

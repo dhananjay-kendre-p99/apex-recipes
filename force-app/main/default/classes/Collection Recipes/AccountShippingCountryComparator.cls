@@ -50,9 +50,9 @@ public with sharing class AccountShippingCountryComparator implements Comparator
         if (a1 == null && a2 == null) {
             compareResult = 0;
         } else if (a1 == null) {
-            compareResult = -1;
-        } else if (a2 == null) {
             compareResult = 1;
+        } else if (a2 == null) {
+            compareResult = -1;
         } else {
             String a1ShippingCountry = a1?.ShippingCountry;
             String a2ShippingCountry = a2?.ShippingCountry;

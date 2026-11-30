@@ -26,7 +26,7 @@ public with sharing class FormattingRecipes {
     public static String pluralize(String singularWords) {
         DataWeave.Script script = new DataWeaveScriptResource.pluralizeFunction();
         DataWeave.Result result = script.execute(
-            new Map<String, Object>{ 'inputs' => singularWords }
+            new Map<String, Object>{ 'records' => singularWords }
         );
         return result.getValueAsString();
     }

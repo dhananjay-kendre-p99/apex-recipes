@@ -65,7 +65,7 @@ public with sharing class LogMessage {
      */
     public LogMessage(String message) {
         this.message = message;
-        this.severity = LogSeverity.INFO;
+        this.severity = LogSeverity.ERROR;
     }
 
     /**

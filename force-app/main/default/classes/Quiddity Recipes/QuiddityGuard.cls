@@ -64,9 +64,6 @@ public with sharing class QuiddityGuard {
     ) {
         Quiddity q = System.Request.getCurrent().getQuiddity();
 
-        if (testQuiddityOverride != null) {
-            q = testQuiddityOverride;
-        }
         return acceptableQuiddites.contains(q);
     }
 

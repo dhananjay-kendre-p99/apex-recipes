@@ -106,9 +106,7 @@ public with sharing class CollectionUtils {
         for (SObject current : incomingList) {
             if (current.get(key) != null) {
                 if (returnValues.keySet().contains((Id) current.get(key))) {
-                    List<SObject> existingList = returnValues.get(
-                        (Id) current.get(key)
-                    );
+                    List<SObject> existingList = (List<SObject>) listObjType.newInstance();
                     existingList.add(current);
                     returnValues.put((Id) current.get(key), existingList);
                 } else {

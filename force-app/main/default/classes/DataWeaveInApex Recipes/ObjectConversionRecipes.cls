@@ -44,7 +44,7 @@ public with sharing class ObjectConversionRecipes {
     public static List<CsvData> convertCsvToApexObject(String inputCsv) {
         DataWeave.Script script = new DataWeaveScriptResource.csvToApexObject();
         DataWeave.Result dwResult = script.execute(
-            new Map<String, Object>{ 'records' => inputCsv }
+            new Map<String, Object>{ 'payload' => inputCsv }
         );
         List<CsvData> results = (List<CsvData>) dwResult.getValue();
         return results;
