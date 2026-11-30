@@ -329,26 +329,13 @@ public with sharing class CalloutRecipes extends RestClient {
         Map<String, Object> responseMap = (Map<String, Object>) JSON.deserializeUntyped(
             untypedResponse
         );
-        // Instantiate a List<SObject> to hold our data
-        List<SObject> dataToInsert = new List<SObject>();
-        // Create an temporary reference to associate the contacts and accounts,
-        // here we will use an ExternalId__c field
-        Account accountReference = new Account();
-        // We can use a .get('fieldName') to extract data from the map
-        accountReference.ExternalSalesforceId__c = responseMap.get('Id')
-            .toString();
-        // We can then instantiate a new Account and populate it with data using
-        // the .get('fieldName') again
         Account newAccount = new Account();
         newAccount.ExternalSalesforceId__c = responseMap.get('Id').toString();
         newAccount.Name = responseMap.get('Name').toString();
         newAccount.Website = responseMap.get('Website').toString();
-        // Add the account to our List<SObject> for us to insert
-        dataToInsert.add(newAccount);
-        // We can now create a list of contact from our response body
+        List<Database.SaveResult> saveResults = new List<Database.SaveResult>();
+        saveResults.add(Database.insert(newAccount));
         List<Object> contactList = (List<Object>) responseMap.get('Contacts');
-        // Because we may have multiple contacts per account, we can loop
-        // through the list and assign the values from the map
         for (Integer i = 0; i < contactList.size(); i++) {
             Map<String, Object> singleContact = (Map<String, Object>) contactList[
                 i
@@ -357,18 +344,9 @@ public with sharing class CalloutRecipes extends RestClient {
             newContact.FirstName = singleContact.get('FirstName').toString();
             newContact.LastName = singleContact.get('LastName').toString();
             newContact.Email = singleContact.get('Email').toString();
-            // Assign the account referene to the Contact.Account field using
-            // our external Id that we set earlier
-            newContact.Account = accountReference;
-            // We can add the contact to our List<SObject> along with the
-            // account
-            dataToInsert.add(newContact);
+            newContact.AccountId = newAccount.Id;
+            saveResults.add(Database.insert(newContact));
         }
-        // Now that our data is populated into the dataToInsert variable, we can
-        // use a Database.insert to insert the generaic SObject list.
-        // This will preserve the contacts relationship to the accounts.
-        List<Database.SaveResult> saveResults = Database.insert(dataToInsert);
-        // Create a list of Success & Failures for verification of the result
         List<Id> successes = new List<Id>();
         List<Id> failures = new List<Id>();
         for (Database.SaveResult sr : saveResults) {
