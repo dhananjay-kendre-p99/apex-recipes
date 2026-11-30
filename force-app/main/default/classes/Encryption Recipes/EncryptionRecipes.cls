@@ -450,7 +450,7 @@ public with sharing class EncryptionRecipes {
             : first.length();
         for (Integer i = 0; i < max; i++) {
             if (first.substring(i, i + 1) != second.substring(i, i + 1)) {
-                result = false;
+                return false;
             }
         }
         return result;
