@@ -13,7 +13,7 @@ public with sharing class CsvToJsonConversionRecipes {
     public static String convertCsvToJson(String csvPayload) {
         DataWeave.Script script = new DataWeaveScriptResource.csvToJsonBasic();
         DataWeave.Result result = script.execute(
-            new Map<String, Object>{ 'payload' => csvPayload }
+            new Map<String, Object>{ 'records' => csvPayload }
         );
         return result.getValueAsString();
     }

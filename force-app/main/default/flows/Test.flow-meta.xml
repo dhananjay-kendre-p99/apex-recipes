@@ -23,38 +23,60 @@
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
-        <name>getAccount</name>
-        <label>getAccount</label>
+        <name>getAccounts</name>
+        <label>getAccounts</label>
         <locationX>176</locationX>
         <locationY>158</locationY>
-        <assignNullValuesIfNoRecordsFound
-        >false</assignNullValuesIfNoRecordsFound>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
+            <field>AnnualRevenue</field>
+            <operator>GreaterThan</operator>
             <value>
-                <stringValue>0018A00000buJJrQAM</stringValue>
+                <numberValue>0.0</numberValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Account</object>
+        <sortField>AnnualRevenue</sortField>
+        <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>updateAccounts</name>
+        <label>updateAccounts</label>
+        <locationX>176</locationX>
+        <locationY>278</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AnnualRevenue</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <numberValue>100000.0</numberValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>High Value Account</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>getAccount</targetReference>
+            <targetReference>getAccounts</targetReference>
         </connector>
     </start>
     <status>Draft</status>
     <variables>
-        <name>getAccountOutput</name>
+        <name>accountCollection</name>
         <dataType>SObject</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
-        <isOutput>false</isOutput>
+        <isOutput>true</isOutput>
         <objectType>Account</objectType>
     </variables>
 </Flow>

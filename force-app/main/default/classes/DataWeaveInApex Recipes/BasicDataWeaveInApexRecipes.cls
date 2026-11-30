@@ -24,7 +24,7 @@ public with sharing class BasicDataWeaveInApexRecipes {
      * @return output of the DataWeave script as a string
      */
     public static String dynamicInvocation(String scriptName) {
-        DataWeave.Script script = DataWeave.Script.createScript(scriptName);
+        DataWeave.Script script = DataWeave.Script.createScript('helloWorld');
         DataWeave.Result result = script.execute(new Map<String, Object>());
         return result.getValueAsString();
     }
