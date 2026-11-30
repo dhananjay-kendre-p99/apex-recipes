@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>recordFault</name>
+        <label>recordFault</label>
+        <locationX>440</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>faultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
     <interviewLabel>Test {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Test</label>
+    <loops>
+        <name>accountLoop</name>
+        <label>accountLoop</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <collectionReference>getAccount</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>updateAccountInLoop</targetReference>
+        </nextValueConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -21,26 +45,55 @@
             <stringValue>LightningFlowBuilder</stringValue>
         </value>
     </processMetadataValues>
-    <processType>Flow</processType>
+    <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <name>getAccount</name>
         <label>getAccount</label>
         <locationX>176</locationX>
-        <locationY>158</locationY>
-        <assignNullValuesIfNoRecordsFound
-        >false</assignNullValuesIfNoRecordsFound>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>accountLoop</targetReference>
+        </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
+            <field>Name</field>
+            <operator>IsNull</operator>
             <value>
-                <stringValue>0018A00000buJJrQAM</stringValue>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Account</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>updateAccountInLoop</name>
+        <label>updateAccountInLoop</label>
+        <locationX>264</locationX>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>accountLoop</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>recordFault</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>accountLoop.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Synced</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
@@ -48,13 +101,12 @@
             <targetReference>getAccount</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
-        <name>getAccountOutput</name>
-        <dataType>SObject</dataType>
-        <isCollection>true</isCollection>
+        <name>faultMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-        <objectType>Account</objectType>
     </variables>
 </Flow>

@@ -7,10 +7,8 @@ private inherited sharing class QueueableRecipes_Tests {
 
     @IsTest
     static void testQueueableWithCalloutRecipesPositive() {
-        Test.startTest();
         QueueableRecipes queueable = new QueueableRecipes();
         System.enqueueJob(queueable);
-        Test.stopTest();
 
         List<Account> checkAccounts = [SELECT description FROM Account];
         System.Assert.areEqual(

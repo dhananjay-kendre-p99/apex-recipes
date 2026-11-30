@@ -100,6 +100,14 @@ public with sharing class AccountTriggerHandler extends TriggerHandler {
         // classes and methods it's entirely possible to place your trigger
         // logic directly in this method. Especially if that logic is short.
         for (Account acct : this.triggerNew) {
+            List<Contact> relatedContacts = [
+                SELECT Id
+                FROM Contact
+                WHERE AccountId = :acct.Id
+            ];
+            if (!relatedContacts.isEmpty()) {
+                acct.NumberOfEmployees = relatedContacts.size();
+            }
             // You can call addError('msg') on records that fail validation.
             // Doing so prevents them from being saved.
             if (acct.ShippingState?.length() > 2) {
