@@ -85,7 +85,7 @@ public with sharing class LDVRecipes implements Queueable {
         queryString += 'FROM ContentDocumentLink ';
         queryString += 'WHERE LinkedEntityId in (SELECT Id FROM Account) ';
         if (offsetId != null) {
-            queryString += 'AND Id > :offsetId ';
+            queryString += 'AND Id >= :offsetId ';
         }
         queryString += 'ORDER BY Id ASC ';
         queryString += 'LIMIT :chunkSize';

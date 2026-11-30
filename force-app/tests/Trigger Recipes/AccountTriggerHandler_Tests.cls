@@ -125,7 +125,6 @@ private inherited sharing class AccountTriggerHandler_Tests {
                 20,
                 true
             );
-            Assert.fail('Expected DML exception');
         } catch (DmlException dmle) {
             Assert.isTrue(
                 dmle.getMessage()

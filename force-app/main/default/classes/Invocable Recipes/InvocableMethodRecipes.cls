@@ -74,44 +74,39 @@ public with sharing class InvocableMethodRecipes {
     public static List<ContactSearchResult> findRelatedContacts(
         List<ContactSearchRequest> inputParams
     ) {
-        // Map to hold all the bind variables used in the query
-        Map<String, Object> contactQueryBinds = new Map<String, Object>();
-        // Grab the first ContactSearchRequest from the list of inputParams
-        List<SObject> inputs = inputParams[0].inputs;
-        String firstRecordId = inputs[0].Id;
-        // Get the incoming input's concrete SObject type
-        String sObjectType = inputs[0]
-            .Id.getSobjectType()
-            .getDescribe()
-            .getName();
-        String queryString = '';
-        // Switch on the SObject type to customize the query
-        switch on sObjectType.toLowerCase() {
-            when 'account' {
-                contactQueryBinds.put('firstRecordId', firstRecordId);
-                queryString = 'SELECT Id, Name FROM Contact WHERE accountId = :firstRecordId LIMIT 1';
-            }
-            when 'task' {
-                Task task = (Task) inputs[0];
-                contactQueryBinds.put('whoId', task.WhoId);
-                queryString = 'SELECT Id, Name FROM Contact WHERE Id = :whoId LIMIT 1';
-            }
-            when else {
-                throw new InvocableMethodRecipesException(
-                    'Unknown object type passed. This method only supports Account and Task.'
-                );
-            }
-        }
-        // Note, both queries artificially limit the results to 1, but that's
-        // not a requirement
-        Contact contact = Database.queryWithBinds(
-            queryString,
-            contactQueryBinds,
-            AccessLevel.USER_MODE
-        );
-        // Create a list of ContactSearchResults to hold eventual value(s)
         List<ContactSearchResult> results = new List<ContactSearchResult>();
-        results.add(new ContactSearchResult(contact));
+        for (ContactSearchRequest req : inputParams) {
+            Map<String, Object> contactQueryBinds = new Map<String, Object>();
+            List<SObject> inputs = req.inputs;
+            String firstRecordId = inputs[0].Id;
+            String sObjectType = inputs[0]
+                .Id.getSobjectType()
+                .getDescribe()
+                .getName();
+            String queryString = '';
+            switch on sObjectType.toLowerCase() {
+                when 'account' {
+                    contactQueryBinds.put('firstRecordId', firstRecordId);
+                    queryString = 'SELECT Id, Name FROM Contact WHERE accountId = :firstRecordId LIMIT 1';
+                }
+                when 'task' {
+                    Task task = (Task) inputs[0];
+                    contactQueryBinds.put('whoId', task.WhoId);
+                    queryString = 'SELECT Id, Name FROM Contact WHERE Id = :whoId LIMIT 1';
+                }
+                when else {
+                    throw new InvocableMethodRecipesException(
+                        'Unknown object type passed. This method only supports Account and Task.'
+                    );
+                }
+            }
+            Contact contact = Database.queryWithBinds(
+                queryString,
+                contactQueryBinds,
+                AccessLevel.USER_MODE
+            );
+            results.add(new ContactSearchResult(contact));
+        }
 
         return results;
     }

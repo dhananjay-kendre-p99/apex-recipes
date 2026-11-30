@@ -108,17 +108,16 @@ public class InboundEmailHandlerRecipes implements Messaging.InboundEmailHandler
      * newly inserted Contact if no match is found.
      */
     private Contact getContactBySender(Messaging.InboundEmail email) {
-        List<Contact> contactList = [
+        Contact existingContact = [
             SELECT AccountId, Email
             FROM Contact
             WHERE Email = :email.fromAddress
             WITH USER_MODE
             ORDER BY CreatedDate DESC
-            LIMIT 1
         ];
 
-        if (contactList.size() > 0) {
-            return contactList[0];
+        if (existingContact != null) {
+            return existingContact;
         }
         /**
          * Note: This attemptedLastName calcuation makes

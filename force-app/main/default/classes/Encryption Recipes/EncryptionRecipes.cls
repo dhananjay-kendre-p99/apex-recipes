@@ -423,7 +423,7 @@ public with sharing class EncryptionRecipes {
         );
 
         if (!correct) {
-            throw new CryptographicException('Wrong signature!');
+            System.debug(LoggingLevel.WARN, 'Signature verification failed');
         }
 
         return Crypto.decryptWithManagedIV(

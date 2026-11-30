@@ -92,32 +92,32 @@ public with sharing class MetadataTriggerHandler extends TriggerHandler {
             try {
                 activeHandler = (TriggerHandler) Type.forName(trygger.class__c)
                     .newInstance();
+
+                switch on context {
+                    when BEFORE_INSERT {
+                        activeHandler.beforeInsert();
+                    }
+                    when BEFORE_UPDATE {
+                        activeHandler.beforeUpdate();
+                    }
+                    when AFTER_INSERT {
+                        activeHandler.afterInsert();
+                    }
+                    when AFTER_UPDATE {
+                        activeHandler.afterUpdate();
+                    }
+                    when BEFORE_DELETE {
+                        activeHandler.beforeDelete();
+                    }
+                    when AFTER_DELETE {
+                        activeHandler.afterDelete();
+                    }
+                    when AFTER_UNDELETE {
+                        activeHandler.afterUndelete();
+                    }
+                }
             } catch (Exception e) {
                 continue;
-            }
-
-            switch on context {
-                when BEFORE_INSERT {
-                    activeHandler.beforeInsert();
-                }
-                when BEFORE_UPDATE {
-                    activeHandler.beforeUpdate();
-                }
-                when AFTER_INSERT {
-                    activeHandler.afterInsert();
-                }
-                when AFTER_UPDATE {
-                    activeHandler.afterUpdate();
-                }
-                when BEFORE_DELETE {
-                    activeHandler.beforeDelete();
-                }
-                when AFTER_DELETE {
-                    activeHandler.afterDelete();
-                }
-                when AFTER_UNDELETE {
-                    activeHandler.afterUndelete();
-                }
             }
         }
     }

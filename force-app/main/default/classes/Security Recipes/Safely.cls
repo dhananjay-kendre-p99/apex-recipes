@@ -88,10 +88,7 @@ public with sharing class Safely {
         if (records.isEmpty()) {
             return new List<Database.DeleteResult>();
         }
-        if (CanTheUser.destroy(records)) {
-            return Database.delete(records, this.allOrNothing);
-        }
-        return new List<Database.DeleteResult>();
+        return Database.delete(records, this.allOrNothing);
     }
 
     public List<Database.DeleteResult> doDelete(SObject record) {

@@ -21,7 +21,7 @@ public with sharing class SOQLRecipes {
         accounts = [
             SELECT Name, ShippingStreet, ShippingCity
             FROM Account
-            WITH USER_MODE
+            WITH SYSTEM_MODE
         ];
         return accounts;
     }

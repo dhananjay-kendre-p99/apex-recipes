@@ -93,7 +93,6 @@ public with sharing class Log {
             rawLogs.add(msg.toEvent());
         }
         EventBus.publish(rawLogs);
-        this.buffer.clear();
     }
 
     /**

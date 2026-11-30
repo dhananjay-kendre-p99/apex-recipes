@@ -52,7 +52,7 @@ export default class FormattedRecipeDisplay extends LightningElement {
         if (this.recipe && this.prism) {
             const codeBlock = this.template.querySelector('code.language-java');
             if (codeBlock !== undefined) {
-                codeBlock.textContent = this.recipe.body;
+                codeBlock.innerHTML = this.recipe.body;
             }
             this.prism.highlightElement(
                 this.template.querySelector('code.language-java')
