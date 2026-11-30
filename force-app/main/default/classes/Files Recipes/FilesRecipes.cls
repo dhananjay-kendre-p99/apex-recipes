@@ -237,7 +237,7 @@ public with sharing class FilesRecipes {
         dist.ContentVersionId = cdl.ContentDocument.LatestPublishedVersionId;
 
         try {
-            return Database.insert(dist, AccessLevel.USER_MODE);
+            return Database.insert(dist, AccessLevel.SYSTEM_MODE);
         } catch (DmlException DMLe) {
             System.debug(LoggingLevel.INFO, DMLe.getMessage());
             throw new FilesRecipesException(DMLe.getMessage());

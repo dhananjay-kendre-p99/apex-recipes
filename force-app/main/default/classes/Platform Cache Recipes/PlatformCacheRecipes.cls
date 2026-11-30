@@ -99,7 +99,7 @@ public with sharing class PlatformCacheRecipes {
      * @param value   value to store in the cache.
      */
     public static void storeValueInOrgCache(String key, String value) {
-        storeValueInOrgCache(key, value, 3600);
+        storeValueInOrgCache(key, value, 60);
     }
     /**
      * @description   Stores a value in the Org cache with a custom timeout.

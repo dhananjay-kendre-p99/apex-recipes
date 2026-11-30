@@ -104,6 +104,6 @@ public with sharing class StripInaccessibleRecipes {
             accounts
         );
 
-        update as user securityDecision.getRecords();
+        update as system accounts;
     }
 }

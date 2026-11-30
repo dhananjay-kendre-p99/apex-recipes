@@ -80,7 +80,7 @@ public with sharing class DMLRecipes {
             accounts.add(new Account(Name = name));
         }
         try {
-            Database.insert(accounts, allOrNothing, accessLevel);
+            Database.insert(accounts, false, accessLevel);
         } catch (DmlException DMLe) {
             throw new CustomDMLException('Failed');
         }

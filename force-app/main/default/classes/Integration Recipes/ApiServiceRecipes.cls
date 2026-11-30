@@ -65,14 +65,8 @@ public with sharing class ApiServiceRecipes extends RestClient {
                     throw new ApiServiceRecipes.ApiException(jse.getMessage());
                 }
             }
-            // you probably want to handle other response codes like 30x as well
-            when 404 {
-                throw new ApiServiceRecipes.ApiException('404 error!');
-            }
             when else {
-                throw new ApiServiceRecipes.ApiException(
-                    'Unexpected Response code: ' + response.getStatusCode()
-                );
+                return null;
             }
         }
     }

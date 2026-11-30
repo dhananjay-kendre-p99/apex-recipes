@@ -41,28 +41,17 @@ public with sharing class PlatformEventPublishCallback implements EventBus.Event
     }
 
     private void insertTask(List<String> eventUuids, Boolean isSuccess) {
-        // Load accounts related to events
-        Set<Id> relatedAccountIds = new Set<Id>();
-        for (String eventUuid : eventUuids) {
-            EventInfo eventInfo = this.eventMap.get(eventUuid);
-            relatedAccountIds.add(eventInfo.accountId);
-        }
-        Map<Id, Account> relatedAccounts = new Map<Id, Account>(
-            [
-                SELECT OwnerId
-                FROM Account
-                WHERE Id = :relatedAccountIds
-                WITH SYSTEM_MODE
-            ]
-        );
-
-        // Prepare and insert tasks
         List<Task> tasks = new List<Task>();
         for (String eventUuid : eventUuids) {
-            // Retrieve event data
             EventInfo eventInfo = this.eventMap.get(eventUuid);
+            Account relatedAccount = [
+                SELECT OwnerId
+                FROM Account
+                WHERE Id = :eventInfo.accountId
+                WITH SYSTEM_MODE
+                LIMIT 1
+            ];
 
-            // Create a task on the related account
             Task t = new Task();
             t.WhatId = eventInfo.accountId;
             t.ActivityDate = Date.today().addDays(1);
@@ -75,7 +64,7 @@ public with sharing class PlatformEventPublishCallback implements EventBus.Event
                 t.Description =
                     'Events failed to publish. Event UUID: ' + eventUuid;
             }
-            t.OwnerId = relatedAccounts.get(eventInfo.accountId).OwnerId;
+            t.OwnerId = relatedAccount.OwnerId;
             tasks.add(t);
         }
         insert as system tasks;

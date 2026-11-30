@@ -12,9 +12,7 @@ private class PlatformEventRecipesTriggerHandler_Tests {
             AccountId__c = acct.Id
         );
 
-        Test.startTest();
         Database.SaveResult publishResult = EventBus.publish(event);
-        Test.stopTest();
 
         System.Assert.isTrue(publishResult.isSuccess());
         Account checkAccount = [

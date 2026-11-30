@@ -19,7 +19,7 @@ export function reduceErrors(errors) {
                     return error.body.map((e) => e.message);
                 }
                 // UI API DML, Apex and network errors
-                else if (error.body && typeof error.body.message === 'string') {
+                else if (typeof error.body.message === 'string') {
                     return error.body.message;
                 }
                 // JS errors

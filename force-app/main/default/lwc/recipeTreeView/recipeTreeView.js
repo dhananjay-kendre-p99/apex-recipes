@@ -46,10 +46,7 @@ export default class RecipeTreeView extends LightningElement {
         let selectedItemName = event.detail.name;
         // Prevent selection of tree nodes and instead toggle collapse
         if (isTreeNode(this.treeData, selectedItemName)) {
-            // Clone tree data to allow modifications
-            const treeData = JSON.parse(JSON.stringify(this.treeData));
-            // Toggle expand/collapse selected node
-            this.treeData = toggleExpandNode(treeData, selectedItemName);
+            toggleExpandNode(this.treeData, selectedItemName);
             // For async selection to prevent selection bug
             Promise.resolve().then(() => {
                 this.selectedItem = event.detail.name;

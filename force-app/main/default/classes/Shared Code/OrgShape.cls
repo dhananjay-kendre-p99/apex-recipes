@@ -292,11 +292,7 @@ public with sharing class OrgShape {
             return (Organization) getAvailableOrgCachePartition()
                 .get(CachedOrgShape.class, 'requiredButNotUsed');
         } else {
-            if (this.OrgShape != null) {
-                return this.orgShape;
-            } else {
-                this.orgShape = getOrgRecord();
-            }
+            this.orgShape = getOrgRecord();
             return this.orgShape;
         }
     }

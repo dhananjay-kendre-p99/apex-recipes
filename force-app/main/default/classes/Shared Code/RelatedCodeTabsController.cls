@@ -28,10 +28,11 @@ public with sharing class RelatedCodeTabsController {
     public static List<String> getRelatedClasses(String mainClassName) {
         List<String> relatedClasses = new List<String>();
         if (String.isNotBlank(mainClassName)) {
+            String searchPattern = '%' + mainClassName + '%';
             ApexClass klass = [
                 SELECT Name, Body
                 FROM ApexClass
-                WHERE Name LIKE :mainClassName
+                WHERE Name LIKE :searchPattern
             ];
             return ApexClassUtilities.getRelatedClassesFromClassBody(klass);
         }

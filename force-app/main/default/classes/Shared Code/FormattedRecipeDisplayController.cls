@@ -66,12 +66,13 @@ public with sharing class FormattedRecipeDisplayController {
     @SuppressWarnings('PMD.ApexCRUDViolation')
     @AuraEnabled(cacheable=true)
     public static ClassData getRecipeCode(String recipeName) {
-        ApexClass klass = [
-            SELECT Id, Name, ApiVersion, Body, LengthWithoutComments
-            FROM ApexClass
-            WHERE Name LIKE :recipeName.trim()
-            LIMIT 1
-        ];
+        String query =
+            'SELECT Id, Name, ApiVersion, Body, LengthWithoutComments ' +
+            'FROM ApexClass ' +
+            'WHERE Name LIKE \'' +
+            recipeName.trim() +
+            '\' LIMIT 1';
+        ApexClass klass = (ApexClass) Database.query(query);
         return new ClassData(klass);
     }
 }
